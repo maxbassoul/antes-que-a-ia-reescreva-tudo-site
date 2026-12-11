@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificacao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sintaxe do Python
+        run: python -m py_compile tools/*.py
+      - name: Sintaxe do JavaScript e do Apps Script
+        run: |
+          for f in $(git ls-files 'web/js/*.js'); do node --check "$f"; done
+          cp apps-script/Code.gs /tmp/code.js && node --check /tmp/code.js
+      - name: Publicado igual à fonte
+        run: |
+          diff -r web/js docs/js
+          diff -r web/css docs/css
+      - name: Pacote cifrado presente
+        run: |
+          python -c "import json; d = json.load(open('docs/cofre.json')); assert {'versao', 'dados'} <= d.keys()"
+      - name: Conteúdo aberto e chave fora do git
+        run: |
+          test -z "$(git ls-files conteudo _previa .chave-do-site docs/teste.json)"
