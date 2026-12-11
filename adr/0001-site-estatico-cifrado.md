@@ -16,7 +16,8 @@ e-mail e consentimento.
 - Não há servidor próprio para operar.
 - Quem recebe a chave consegue lê-la no navegador: o controle é uma
   barreira de acesso, não proteção contra cópia.
-- O código do livro é um segredo compartilhado entre todos os leitores.
+- O código do livro é compartilhado entre os leitores. O autor aceita acesso
+  amplo: o objetivo é divulgar o material.
 
 ## Alternativas
 Esta ADR não registra alternativas avaliadas na época.
